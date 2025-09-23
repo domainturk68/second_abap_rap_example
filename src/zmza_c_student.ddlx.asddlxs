@@ -1,0 +1,74 @@
+@Metadata.layer: #PARTNER
+@UI.headerInfo: { typeName: 'Student', --added page header details
+typeNamePlural: 'Students',
+title: { type: #STANDARD ,label: 'Student', value: 'ID' }
+}
+annotate entity zmza_c_student with
+{
+
+  @UI.facet: [ 
+    {   id : 'Student', -- to create record need to add facet
+        purpose : #STANDARD,
+        type : #IDENTIFICATION_REFERENCE,
+        label : 'Student',
+        position : 10
+    },
+    {   id:'AcademicResult' ,
+        purpose :#STANDARD,
+        type: #LINEITEM_REFERENCE,
+        label: 'Academic_Result',
+        position: 20,
+        targetElement: '_academic'
+    } 
+  ]
+  @UI:{ lineItem: [{ position: 10, label: 'StudentID' }],
+  identification: [{ position: 10, label: 'StudentID' }] }
+  ID;
+  @UI:{ lineItem: [{ position: 20, label: 'ID' }],
+  identification: [{ position: 20, label: 'ID' }] }
+  StudentID;
+  @UI:{ lineItem: [{ position: 30, label: ' Firstname' }],
+  identification: [{ position: 30, label: ' Firstname' }] }
+  Firstname;
+  @UI:{ lineItem: [{ position: 40, label: 'Lastname' }],
+  identification: [{ position: 40, label: 'Lastname' }] }
+  Lastname;
+  @UI:{ lineItem: [{ position: 50, label: 'Age' }],
+  identification: [{ position: 50, label: 'Age' }] }
+  Age;
+  @UI:{ lineItem: [{ position: 60, label: 'Course' }],
+  identification: [{ position: 60, label: 'Course' }] }
+  Course;
+  @UI:{ lineItem: [{ position: 70, label: 'Courseduration' }],
+  identification: [{ position: 70, label: 'Courseduration' }] }
+  Courseduration;
+  @UI:{ lineItem: [{ position: 80, label: ' Status' },
+  { type: #FOR_ACTION , dataAction: 'SetAdmitted', label: 'SetAdmitted'}],
+  identification: [{ position: 80, label: 'Status' },
+  { type: #FOR_ACTION , dataAction: 'SetAdmitted', label: 'SetAdmitted'}] }
+  Status;
+  @UI:{ lineItem: [{ position: 90, label: ' Gender' }],
+  identification: [{ position: 90, label: ' Gender' }] }
+  @Consumption.valueHelpDefinition: [{entity:{ name: 'ZMZA_I_GENDER' , element: 'Value'}, --annotation for f4 help
+  distinctValues :true,
+  additionalBinding: [{ localElement: 'GenderDesc',
+  element: 'Description' ,
+  usage: #FILTER_AND_RESULT}]
+  }]
+  Gender;
+  @UI:{identification: [{ position: 55, label: '' }] }
+  GenderDesc;
+  @UI:{ lineItem: [{ position: 100, label: 'DOB' }],
+  identification: [{ position: 100, label: 'DOB' }] }
+  Dob;
+  @UI.hidden: true
+  Lastchangedat;
+  @UI.hidden: true
+  Locallastchangedat;
+  /* Associations
+  @UI.hidden: true
+  _academic;
+  @UI.hidden: true
+  _gender;*/
+
+}

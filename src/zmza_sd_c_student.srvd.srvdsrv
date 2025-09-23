@@ -1,0 +1,5 @@
+@EndUserText.label: 'service definition'
+define service Zmza_sd_c_student {
+  expose zmza_c_student as Student;
+  expose zmza_c_academic as Academic;
+}

@@ -1,0 +1,59 @@
+unmanaged implementation in class zmza_cl_i_student unique;
+strict ( 2 );
+with draft;
+
+define behavior for zmza_i_student alias Student
+draft table zmza_d_student
+early numbering
+lock master
+total etag Lastchangedat
+authorization master ( instance )
+etag master Lastchangedat
+{
+  create;
+  update(features : instance);
+  delete(features : instance);
+  association _academic { create; with draft; }
+
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+
+  draft determine action Prepare;
+  field (readonly) Id,GenderDesc, StudentID;
+
+  mapping for zmza_tb_student{
+      Id = id;
+      StudentID = studentid;
+      Firstname = firstname;
+      Lastname = lastname;
+      Age = age;
+      Course = course;
+      Courseduration = courseduration;
+      Status = status;
+      Gender = gender;
+      Dob = dob;
+      Lastchangedat = lastchangedat;
+      Locallastchangedat = locallastchangedat;
+    }
+}
+
+define behavior for zmza_i_academic alias academic
+draft table zmza_d_academic
+early numbering
+lock dependent by _student
+authorization dependent by _student
+etag dependent by _student
+{
+  update;
+  delete;
+  field ( readonly ) Id, Course, Sem;
+  association _student{with draft;}
+  mapping for zmza_tb_academic{
+      Id = id;
+      Course = course;
+      Sem = sem;
+      Semresult = semresult;
+    }
+}
